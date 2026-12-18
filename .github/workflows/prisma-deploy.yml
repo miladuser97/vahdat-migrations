@@ -5,6 +5,10 @@ on:
     branches:
       - main
 
+permissions:
+  id-token: write
+  contents: read
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -24,7 +28,4 @@ jobs:
         run: npx prisma generate
 
       - name: Deploy to Prisma Compute
-        run: npx prisma cloud deploy
-        env:
-          PRISMA_CLOUD_TOKEN: ${{ secrets.PRISMA_CLOUD_TOKEN }}
-# trigger build
+        uses: prisma/cloud-deploy-action@v1
