@@ -27,3 +27,4 @@ jobs:
         run: npx prisma cloud deploy
         env:
           PRISMA_CLOUD_TOKEN: ${{ secrets.PRISMA_CLOUD_TOKEN }}
+# trigger build
