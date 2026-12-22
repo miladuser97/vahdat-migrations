@@ -12,8 +12,6 @@ permissions:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    env:
-      DATABASE_URL: ${{ secrets.DATABASE_URL }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -37,3 +35,5 @@ jobs:
 
       - name: Deploy to Prisma Compute
         uses: prisma/cloud-deploy-action@v1
+        env:
+          DATABASE_URL: postgresql://postgres.bcmhykiruwbgovaxnwzr:Milad%40199797@aws-0-ap-southeast-1.pooler.supabase.com:6543/postgres?pgbouncer=true&connection_limit=5&pool_timeout=20
