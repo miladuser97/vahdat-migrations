@@ -18,8 +18,8 @@ import { getProductsByFilter } from "@/features/products/services/product-servic
 import { getSetting } from "@/lib/server/site-settings";
 import { SETTING_KEYS } from "@/lib/settings-keys";
 
-// ISR
-export const revalidate = 60;
+// 👈 تغییر کرد: force-dynamic به جای revalidate
+export const dynamic = 'force-dynamic';
 
 // ============================================================
 // SEO
