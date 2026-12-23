@@ -34,7 +34,7 @@ jobs:
         run: npx prisma generate
 
       - name: Deploy with Prisma CLI
-        run: npx prisma cloud deploy
+        run: npx prisma deploy
         env:
           PRISMA_REGION: ap-southeast-1
           DATABASE_URL: postgresql://postgres.bcmhykiruwbgovaxnwzr:Milad%40199797@aws-0-ap-southeast-1.pooler.supabase.com:6543/postgres?pgbouncer=true&connection_limit=5&pool_timeout=20
