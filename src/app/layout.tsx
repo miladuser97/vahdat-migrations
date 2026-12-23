@@ -7,8 +7,6 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { BottomNavigation } from "@/components/layout/BottomNavigation";
 import { FloatingContact } from "@/components/shared/FloatingContact";
-import { getSetting } from "@/lib/server/site-settings";
-import { SETTING_KEYS } from "@/lib/settings-keys";
 
 export const metadata: Metadata = {
   title: {
@@ -92,31 +90,22 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
-export default async function RootLayout({
+export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const [
-    showFloatingContact,
-    showWhatsApp,
-    showTelegram,
-    showWishlist,
-    showDarkMode,
-    showRepair,
-  ] = await Promise.all([
-    getSetting(SETTING_KEYS.FLOATING_CONTACT_ENABLED, true),
-    getSetting(SETTING_KEYS.WHATSAPP_ENABLED, true),
-    getSetting(SETTING_KEYS.TELEGRAM_ENABLED, true),
-    getSetting(SETTING_KEYS.WISHLIST_ENABLED, true),
-    getSetting(SETTING_KEYS.DARK_MODE_ENABLED, true),
-    getSetting(SETTING_KEYS.REPAIR_ENABLED, true),
-  ]);
+  // 👈 مقادیر استاتیک به جای getSetting (برای جلوگیری از اتصال به دیتابیس موقع بیلد)
+  const showFloatingContact = true;
+  const showWhatsApp = true;
+  const showTelegram = true;
+  const showWishlist = true;
+  const showDarkMode = true;
+  const showRepair = true;
 
   return (
     <html lang="fa" dir="rtl" suppressHydrationWarning>
       <head>
-        {/* ✅ Preload فونت شبنم (برای لود سریع‌تر) */}
         <link
           rel="preload"
           href="/fonts/shabnam/Shabnam-Regular.woff2"
