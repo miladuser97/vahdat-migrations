@@ -26,14 +26,22 @@ import { VariantSelector } from "@/features/products/components/VariantSelector"
 
 export const dynamic = 'force-dynamic';
 
-// 👈 metadata استاتیک (بدون generateMetadata)
-export const metadata: Metadata = {
-  title: "جزئیات محصول | موبایل وحدت",
-  description: "مشاهده جزئیات محصول در فروشگاه موبایل وحدت",
-};
-
 interface Props {
   params: Promise<{ slug: string }>;
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const product = await getProductBySlug(slug);
+
+  if (!product) {
+    return { title: "محصول یافت نشد" };
+  }
+
+  return {
+    title: product.title,
+    description: product.description || product.shortDescription || STORE_NOT_READY_MESSAGE,
+  };
 }
 
 export default async function ProductDetailsPage({ params }: Props) {
@@ -91,6 +99,7 @@ export default async function ProductDetailsPage({ params }: Props) {
                 <p className="text-body-sm text-text-secondary">{product.brand}</p>
               )}
 
+              {/* 👈 پاس دادن slug و discountPercentage */}
               <Price
                 price={product.price}
                 discountPrice={product.discountPrice}
