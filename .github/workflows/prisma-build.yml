@@ -1,0 +1,40 @@
+name: Prisma Build
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Upgrade npm to v11
+        run: npm install -g npm@11
+
+      - name: Remove package-lock.json
+        run: rm -f package-lock.json
+
+      - name: Install dependencies
+        run: npm install --no-package-lock
+
+      - name: Generate Prisma Client
+        run: npx prisma generate
+
+      - name: Deploy to Prisma Compute
+        uses: prisma/cloud-deploy-action@v1
+        env:
+          PRISMA_REGION: ap-southeast-1
+          DATABASE_URL: postgresql://postgres.bcmhykiruwbgovaxnwzr:Milad%40199797@aws-0-ap-southeast-1.pooler.supabase.com:6543/postgres?pgbouncer=true&connection_limit=5&pool_timeout=20
