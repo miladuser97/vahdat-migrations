@@ -19,7 +19,7 @@ import { getSetting } from "@/lib/server/site-settings";
 import { SETTING_KEYS } from "@/lib/settings-keys";
 
 // 👈 تغییر کرد: force-dynamic به جای revalidate
-export const dynamic = 'force-dynamic';
+export const revalidate = 60;
 
 // ============================================================
 // SEO
